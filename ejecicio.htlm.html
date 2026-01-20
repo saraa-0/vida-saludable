@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio - Vida Saludable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS para consistencia */
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --light: #F1F8E9;
+            --dark: #1A1A1A;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header mejorado */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after {
+            width: 80%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section para Ejercicio */
+        .exercise-hero {
+            background: linear-gradient(135deg, var(--light) 0%, #E8F5E9 100%);
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .exercise-hero h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .exercise-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Sección de Beneficios */
+        .benefits {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-light), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-light), var(--secondary));
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .benefit-card h3 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .benefit-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Sección de Rutinas */
+        .routines {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+
+        .routines-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tab-btn {
+            background: var(--white);
+            border: 2px solid var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+
+        .routine-content {
+            display: none;
+        }
+
+        .routine-content.active {
+            display: block;
+        }
+
+        .routine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .routine-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .routine-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .routine-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .routine-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .routine-card:hover .routine-img img {
+            transform: scale(1.05);
+        }
+
+        .routine-content-inner {
+            padding: 1.5rem;
+        }
+
+        .routine-title {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .routine-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .routine-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .routine-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .routine-exercises {
+            margin-bottom: 1.5rem;
+        }
+
+        .exercise-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .exercise-item:last-child {
+            border-bottom: none;
+        }
+
+        .exercise-number {
+            background: var(--primary-light);
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .exercise-sets {
+            margin-left: auto;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .routine-link {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 0.6rem 1.2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+        }
+
+        .routine-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Sección de Consejos */
+        .exercise-tips {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+
+        .tips-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .tip-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .tip-icon {
+            background: var(--primary);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .tip-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tip-content p {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .exercise-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .routine-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tip-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tip-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .exercise-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .routines-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tab-btn {
+                width: 100%;
+                max-width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                VidaSaludable
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.php">Inicio</a></li>
+                    <li><a href="nutricion.html">Nutrición</a></li>
+                    <li><a href="ejecicio.htlm.html">Ejercicio</a></li>
+                    <li><a href="recetas.html">Recetas</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="exercise-hero">
+        <div class="container">
+            <h1>Rutinas de Ejercicio</h1>
+            <p>Descubre rutinas efectivas, consejos prácticos y planes de entrenamiento para mejorar tu condición física, aumentar tu energía y alcanzar tus objetivos de salud.</p>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Beneficios del Ejercicio Regular</h2>
+                <p>La actividad física constante transforma tu cuerpo y mente de manera extraordinaria</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Salud Cardiovascular</h3>
+                    <p>Fortalece tu corazón, mejora la circulación y reduce el riesgo de enfermedades cardíacas.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Salud Mental</h3>
+                    <p>Reduce el estrés, mejora el estado de ánimo y aumenta la claridad mental.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>Control de Peso</h3>
+                    <p>Ayuda a mantener un peso saludable y acelera el metabolismo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="routines">
+        <div class="container">
+            <div class="section-header">
+                <h2>Rutinas de Entrenamiento</h2>
+                <p>Selecciona el tipo de entrenamiento que se adapte a tus objetivos</p>
+            </div>
+            
+            <div class="routines-tabs">
+                <button class="tab-btn active" data-tab="principiante">Principiante</button>
+                <button class="tab-btn" data-tab="intermedio">Intermedio</button>
+                <button class="tab-btn" data-tab="avanzado">Avanzado</button>
+                <button class="tab-btn" data-tab="cardio">Cardio</button>
+            </div>
+            
+            <div class="routine-content active" id="principiante">
+                <div class="routine-grid">
+                    <div class="routine-card">
+                        <div class="routine-img">
+                            <img src="https://images.unsplash.com/photo-1536922246289-88c42f957773?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZnVsbCUyMGJvZHklMjB3b3Jrb3V0fGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Rutina Full Body">
+                        </div>
+                        <div class="routine-content-inner">
+                            <h3 class="routine-title">Rutina Full Body</h3>
+                            <div class="routine-meta">
+                                <span><i class="fas fa-clock"></i> 30-40 min</span>
+                                <span><i class="fas fa-dumbbell"></i> Fuerza</span>
+                                <span><i class="fas fa-fire"></i> 250-350 cal</span>
+                            </div>
+                            <p class="routine-description">Rutina completa para trabajar todos los grupos musculares. Ideal para empezar en el mundo del fitness.</p>
+                            
+                            <div class="routine-exercises">
+                                <div class="exercise-item">
+                                    <div class="exercise-number">1</div>
+                                    <div class="exercise-name">Sentadillas</div>
+                                    <div class="exercise-sets">3x12</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">2</div>
+                                    <div class="exercise-name">Flexiones</div>
+                                    <div class="exercise-sets">3x10</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">3</div>
+                                    <div class="exercise-name">Plancha</div>
+                                    <div class="exercise-sets">3x30s</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">4</div>
+                                    <div class="exercise-name">Zancadas</div>
+                                    <div class="exercise-sets">3x10 c/pierna</div>
+                                </div>
+                            </div>
+                            
+                            <a href="https://youtu.be/StADQwlPcmA?si=JupkUKR4Lku6UVNN" class="routine-link">Comenzar Rutina</a>
+                        </div>
+                    </div>
+                    
+                    <div class="routine-card">
+                        <div class="routine-img">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZXhlcmNpc2V8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Cardio Ligero">
+                        </div>
+                        <div class="routine-content-inner">
+                            <h3 class="routine-title">Cardio para Principiantes</h3>
+                            <div class="routine-meta">
+                                <span><i class="fas fa-clock"></i> 20-30 min</span>
+                                <span><i class="fas fa-running"></i> Cardio</span>
+                                <span><i class="fas fa-fire"></i> 200-300 cal</span>
+                            </div>
+                            <p class="routine-description">Sesión de cardio suave para mejorar tu resistencia cardiovascular sin sobrecargar tu cuerpo.</p>
+                            
+                            <div class="routine-exercises">
+                                <div class="exercise-item">
+                                    <div class="exercise-number">1</div>
+                                    <div class="exercise-name">Caminata rápida</div>
+                                    <div class="exercise-sets">10 min</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">2</div>
+                                    <div class="exercise-name">Trote suave</div>
+                                    <div class="exercise-sets">5 min</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">3</div>
+                                    <div class="exercise-name">Elíptica</div>
+                                    <div class="exercise-sets">10 min</div>
+                                </div>
+                                <div class="exercise-item">
+                                    <div class="exercise-number">4</div>
+                                    <div class="exercise-name">Estiramientos</div>
+                                    <div class="exercise-sets">5 min</div>
+                                </div>
+                            </div>
+                            
+                            <a href="https://youtu.be/wKBYBuqJlk8?si=Y4g-tLkgR0Ma-thD" class="routine-link">Comenzar Rutina</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="routine-content" id="intermedio">
+                <!-- Contenido para nivel intermedio -->
+                <div class="routine-grid">
+                    <div class="routine-card">
+                        <div class="routine-img">
+                            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8d29ya291dHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Rutina Intermedia">
+                        </div>
+                        <div class="routine-content-inner">
+                            <h3 class="routine-title">Entrenamiento en Circuito</h3>
+                            <div class="routine-meta">
+                                <span><i class="fas fa-clock"></i> 45-55 min</span>
+                                <span><i class="fas fa-dumbbell"></i> Fuerza/Cardio</span>
+                                <span><i class="fas fa-fire"></i> 350-450 cal</span>
+                            </div>
+                            <p class="routine-description">Circuito de alta intensidad que combina ejercicios de fuerza y cardio para maximizar resultados.</p>
+                            <a href="https://youtu.be/5jC0dKRxPyU?si=fM4FIrXGa1RmyzeY" class="routine-link">Comenzar Rutina</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="exercise-tips">
+        <div class="container">
+            <div class="section-header">
+                <h2>Consejos para un Entrenamiento Efectivo</h2>
+                <p>Aprovecha al máximo tus sesiones de ejercicio con estos consejos profesionales</p>
+            </div>
+            <div class="tips-container">
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3>Calentamiento Adecuado</h3>
+                        <p>Dedica 5-10 minutos a calentar antes de cada entrenamiento. Esto prepara tus músculos y reduce el riesgo de lesiones.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3>Hidratación Constante</h3>
+                        <p>Bebe agua antes, durante y después del ejercicio. La hidratación es crucial para el rendimiento y la recuperación.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3>Nutrición Pre y Post Entreno</h3>
+                        <p>Combina carbohidratos y proteínas en tus comidas alrededor del entrenamiento para optimizar energía y recuperación.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3>Descanso y Recuperación</h3>
+                        <p>Permite que tus músculos se recuperen. El descanso es tan importante como el entrenamiento para ver resultados.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <!--<div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VidaSaludable</h3>
+                    <p>Tu compañero en el camino hacia una vida más saludable y equilibrada.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="nutricion.html">Nutrición</a></li>
+                        <li><a href="ejercicio.html">Ejercicio</a></li>
+                        <li><a href="recetas.html">Recetas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@vidasaludable.com</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Salud 123, Bienestar</li>
+                    </ul>
+                </div>
+            </div>-->
+            <div class="copyright">
+                <p>&copy; 2025 VidaSaludable. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en dispositivos móviles)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+
+        // Sistema de pestañas para rutinas
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remover clase active de todos los botones y contenidos
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.routine-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Agregar clase active al botón clickeado
+                this.classList.add('active');
+                
+                // Mostrar el contenido correspondiente
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

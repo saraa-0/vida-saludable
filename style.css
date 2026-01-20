@@ -1,0 +1,195 @@
+/* =====================================================
+   🌿 VIDA SALUDABLE - ESTILO PRINCIPAL
+   Autor: ChatGPT (Diseño moderno, natural y responsivo)
+   ===================================================== */
+
+/* ---------- FUENTE Y RESETEO ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f9f4;
+  color: #2f3e46;
+  line-height: 1.6;
+}
+
+/* ---------- ENCABEZADO Y NAVEGACIÓN ---------- */
+header {
+  background-color: #4CAF50;
+  color: #fff;
+  padding: 15px 0;
+  text-align: center;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+nav {
+  margin-top: 8px;
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin: 0 12px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #c8e6c9;
+  text-decoration: underline;
+}
+
+/* ---------- SECCIONES Y CONTENEDOR PRINCIPAL ---------- */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.container h2 {
+  color: #388E3C;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.container p {
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+/* ---------- BOTONES ---------- */
+button, input[type="submit"], .btn {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover, input[type="submit"]:hover, .btn:hover {
+  background-color: #388E3C;
+  transform: scale(1.05);
+}
+
+/* ---------- FORMULARIOS ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+label {
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+input, select, textarea {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline-color: #4CAF50;
+}
+
+/* ---------- TABLAS (si las hay) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+table, th, td {
+  border: 1px solid #ddd;
+}
+
+th {
+  background-color: #A5D6A7;
+  color: #2f3e46;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 50px;
+  background-color: #4CAF50;
+  color: #fff;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- SECCIONES ESPECÍFICAS ---------- */
+.hero {
+  background: linear-gradient(to right, #81C784, #A5D6A7);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ---------- IMÁGENES ---------- */
+img {
+  max-width: 100%;
+  border-radius: 10px;
+  display: block;
+  margin: 10px auto;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+@media (max-width: 768px) {
+  nav a {
+    display: block;
+    margin: 10px 0;
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+  .container {
+    width: 95%;
+    padding: 20px;
+  }
+  .hero h2 {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutrición Balanceada - Vida Saludable</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS para consistencia */
+        :root {
+            --primary: #2E7D32;
+            --primary-light: #4CAF50;
+            --primary-dark: #1B5E20;
+            --secondary: #FF9800;
+            --accent: #2196F3;
+            --light: #F1F8E9;
+            --dark: #1A1A1A;
+            --gray: #757575;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        /* Reset y estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header mejorado */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--white);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+        nav a:hover::after {
+            width: 80%;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Hero Section para Nutrición */
+        .nutrition-hero {
+            background: linear-gradient(135deg, var(--light) 0%, #E8F5E9 100%);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .nutrition-hero h1 {
+            font-size: 2.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .nutrition-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        /* Sección de Principios */
+        .principles {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-light), var(--secondary));
+            border-radius: 2px;
+        }
+        .section-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .principle-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-light), var(--secondary));
+        }
+        .principle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .principle-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+        }
+        .principle-card h3 {
+            color: var(--primary-dark);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .principle-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        /* Sección de Grupos Alimenticios */
+        .food-groups {
+            padding: 5rem 0;
+            background-color: var(--light);
+        }
+        .food-groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .food-group-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .food-group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .food-group-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        .food-group-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .food-group-card:hover .food-group-img img {
+            transform: scale(1.05);
+        }
+        .food-group-content {
+            padding: 1.5rem;
+        }
+        .food-group-content h3 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .food-group-content p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .food-group-examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .food-tag {
+            background: var(--primary-light);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        /* Sección de Consejos */
+        .tips {
+            padding: 5rem 0;
+            background-color: var(--white);
+        }
+        .tips-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .tip-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .tip-number {
+            background: var(--primary);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .tip-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .tip-content p {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--dark));
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-dark);
+                flex-direction: column;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+            }
+
+            .nutrition-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .tip-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .tip-number {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nutrition-hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-heartbeat"></i>
+                VidaSaludable
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.php">Inicio</a></li>
+                    <li><a href="nutricion.html">Nutrición</a></li>
+                    <li><a href="ejecicio.htlm.html">Ejercicio</a></li>
+                    <li><a href="recetas.html">Recetas</a></li>
+                    <li><a href="login.html" class="cta-button">Iniciar Sesión</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="nutrition-hero">
+        <div class="container">
+            <h1>Nutrición Balanceada</h1>
+            <p>Descubre cómo una alimentación equilibrada puede transformar tu salud, aumentar tu energía y mejorar tu calidad de vida. Aprende los principios fundamentales de la nutrición saludable.</p>
+        </div>
+    </section>
+
+    <section class="principles">
+        <div class="container">
+            <div class="section-header">
+                <h2>Principios de una Alimentación Saludable</h2>
+                <p>Estos son los pilares fundamentales para mantener una nutrición equilibrada</p>
+            </div>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Equilibrio</h3>
+                    <p>Consumir una variedad de alimentos en proporciones adecuadas para obtener todos los nutrientes que tu cuerpo necesita.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Variedad</h3>
+                    <p>Incluir diferentes tipos de alimentos en tu dieta para asegurar un amplio espectro de vitaminas y minerales.</p>
+                </div>
+                <div class="principle-card">
+                    <div class="principle-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3>Moderación</h3>
+                    <p>Controlar las porciones y evitar excesos, incluso con alimentos saludables, para mantener un peso adecuado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="food-groups">
+        <div class="container">
+            <div class="section-header">
+                <h2>Grupos Alimenticios Esenciales</h2>
+                <p>Conoce los diferentes tipos de alimentos y su importancia en tu dieta diaria</p>
+            </div>
+            <div class="food-groups-grid">
+                <div class="food-group-card">
+                    <div class="food-group-img">
+                        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dmVnZXRhYmxlc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Frutas y Verduras">
+                    </div>
+                    <div class="food-group-content">
+                        <h3>Frutas y Verduras</h3>
+                        <p>Fuente principal de vitaminas, minerales, fibra y antioxidantes.</p>
+                        <div class="food-group-examples">
+                            <span class="food-tag">Manzanas</span>
+                            <span class="food-tag">Espinacas</span>
+                            <span class="food-tag">Zanahorias</span>
+                            <span class="food-tag">Brócoli</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-group-card">
+                    <div class="food-group-img">
+                        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cHJvdGVpbnN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=500&q=60" alt="Proteínas">
+                    </div>
+                    <div class="food-group-content">
+                        <h3>Proteínas</h3>
+                        <p>Esenciales para el crecimiento, reparación y mantenimiento de tejidos.</p>
+                        <div class="food-group-examples">
+                            <span class="food-tag">Pollo</span>
+                            <span class="food-tag">Pescado</span>
+                            <span class="food-tag">Legumbres</span>
+                            <span class="food-tag">Huevos</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-group-card">
+                    <div class="food-group-img">
+                        <img src="https://bolcereales.com.ar/wp-content/uploads/2021/03/cereales-integrales-para-la-dieta.jpg" alt="Granos Integrales">
+                    </div>
+                    <div class="food-group-content">
+                        <h3>Granos Integrales</h3>
+                        <p>Proporcionan energía sostenida, fibra y nutrientes esenciales.</p>
+                        <div class="food-group-examples">
+                            <span class="food-tag">Avena</span>
+                            <span class="food-tag">Arroz integral</span>
+                            <span class="food-tag">Quinoa</span>
+                            <span class="food-tag">Pan integral</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-group-card">
+                    <div class="food-group-img">
+                        <img src="https://www.ocu.org/-/media/ocu/images/home/alimentacion/alimentos/lacteos_blanco_.jpg?rev=04e2ca66-8851-4a07-b5d8-4c879f0d727f&hash=8B19CF9984C4138BDC89616BC096C835" alt="Lácteos">
+                    </div>
+                    <div class="food-group-content">
+                        <h3>Lácteos y Alternativas</h3>
+                        <p>Importantes para la salud ósea y proporcionan proteínas de calidad.</p>
+                        <div class="food-group-examples">
+                            <span class="food-tag">Yogur</span>
+                            <span class="food-tag">Queso</span>
+                            <span class="food-tag">Leche</span>
+                            <span class="food-tag">Bebidas vegetales</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tips">
+        <div class="container">
+            <div class="section-header">
+                <h2>Consejos Prácticos</h2>
+                <p>Pequeños cambios que marcan una gran diferencia en tu alimentación</p>
+            </div>
+            <div class="tips-container">
+                <div class="tip-item">
+                    <div class="tip-number">1</div>
+                    <div class="tip-content">
+                        <h3>Planifica tus comidas</h3>
+                        <p>Dedica tiempo cada semana para planificar tus comidas. Esto te ayudará a tomar decisiones más saludables y a evitar opciones poco nutritivas por falta de tiempo.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">2</div>
+                    <div class="tip-content">
+                        <h3>Hidrátate adecuadamente</h3>
+                        <p>Bebe al menos 2 litros de agua al día. La hidratación es fundamental para el funcionamiento óptimo de tu organismo y puede ayudar a controlar el apetito.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">3</div>
+                    <div class="tip-content">
+                        <h3>Incluye fibra en cada comida</h3>
+                        <p>La fibra te ayuda a sentirte saciado por más tiempo, regula tu digestión y contribuye a mantener estables los niveles de azúcar en sangre.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">4</div>
+                    <div class="tip-content">
+                        <h3>Limita los alimentos ultraprocesados</h3>
+                        <p>Reduce el consumo de alimentos con alto contenido en azúcares añadidos, grasas trans y sodio. Opta por alimentos naturales y preparaciones caseras.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">5</div>
+                    <div class="tip-content">
+                        <h3>Practica la alimentación consciente</h3>
+                        <p>Come sin distracciones, mastica lentamente y presta atención a las señales de hambre y saciedad de tu cuerpo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <!-- <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>VidaSaludable</h3>
+                    <p>Tu compañero en el camino hacia una vida más saludable y equilibrada.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="nutricion.html">Nutrición</a></li>
+                        <li><a href="ejercicio.html">Ejercicio</a></li>
+                        <li><a href="recetas.html">Recetas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@vidasaludable.com</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Salud 123, Bienestar</li>
+                    </ul>
+                </div>
+            </div> -->
+            <div class="copyright">
+                <p>&copy; 2025 VidaSaludable. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en dispositivos móviles)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    document.querySelector('nav ul').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
